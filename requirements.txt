@@ -1,0 +1,8 @@
+pyyaml
+tqdm
+openai>=1.0.0
+requests
+# For local transformer translation backend (optional – heavy download)
+torch
+transformers==4.41.0
+sentencepiece

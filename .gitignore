@@ -1,0 +1,7 @@
+.env
+.DS_Store
+.venv/
+work/
+__pycache__/
+*.pyc
+*.lock

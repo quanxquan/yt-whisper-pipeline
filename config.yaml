@@ -1,0 +1,43 @@
+work_dir: "/Users/ray/yt-whisper-pipeline/work"
+download_dir: "${work_dir}/download"
+audio_dir: "${work_dir}/audio"
+subtitle_dir: "${work_dir}/subtitles"
+translated_dir: "${work_dir}/translated"
+final_dir: "${work_dir}/final"
+
+yt:
+  format: "bestvideo+bestaudio/best"
+  proxy: "http://127.0.0.1:1082"
+
+whisper:
+  model: "large-v2"
+  language: "auto"
+  beam_size: 5
+  temperature: 0.0
+  use_gpu: true
+
+translate:
+  provider: "openai"          # options: openai | deepl | local
+  openai:
+    model: "gpt-4o-mini"
+    api_key: "${env:OPENAI_API_KEY}"
+    prompt: |
+      Translate the following subtitle from {src_lang} to {tgt_lang}. Keep timestamps unchanged and output ONLY the translated SRT content.
+      {content}
+  deepl:
+    auth_key: "${env:DEEPL_AUTH_KEY}"
+  local:
+    src_lang: "en"
+    tgt_lang: "zh"
+    model_name: "Helsinki-NLP/opus-mt-en-zh"
+    device: "cpu"
+
+burn:
+  vcodec: "h264_videotoolbox"
+  crf: 23
+  fontfile: "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
+  fontsize: 24
+  fontcolor: "white@0.9"
+  borderw: 2
+  bordercolor: "black@0.6"
+  embed_as_soft: false
